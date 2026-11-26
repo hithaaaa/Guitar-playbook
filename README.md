@@ -72,3 +72,12 @@ The deployed app loads exported MongoDB collections from `data/mongodb/`. Local 
 In the Pages app, choose **Connect GitHub** and use a fine-grained personal access token scoped to this repository with **Contents: Read and write**. The token stays in the open browser tab’s memory. Each successful edit commits the relevant collection file to `main`. GitHub Actions validates the exported files, builds React, and deploys the new version. Unauthenticated visitors can browse the last deployed snapshot. Public repository data and history are publicly readable.
 
 The hosted app writes to GitHub. The local app writes to MongoDB. Local changes can be exported and committed explicitly. GitHub Pages cannot reach the local MongoDB server. PDF import works locally in the browser. Website import in the hosted app needs the chart website to allow cross-origin browser requests. For sites that restrict these requests, use a PDF or paste the chart.
+
+## GitHub sign-in setup
+
+GitHub Pages hosts the frontend. The OAuth code exchange runs in the included Worker so the GitHub App secret stays server-side.
+
+1. Register a **private GitHub App** with homepage and callback URL both set to `https://hithaaaa.github.io/Guitar-playbook/`. Disable webhooks. Give the app **Repository permissions → Contents: Read and write**. Install it on **only** `hithaaaa/Guitar-playbook`.
+2. From `auth/`, deploy `worker.mjs` with Cloudflare Wrangler. Set `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` as Worker secrets using `npx wrangler secret put NAME`. Keep the client secret out of GitHub Pages variables, commits, and chat.
+3. In the repository's Actions variables, set `GITHUB_APP_CLIENT_ID` to the App's public client ID and `GITHUB_AUTH_URL` to the deployed Worker's HTTPS `/exchange` URL. Rerun the Pages workflow. The Pages build will replace the manual token prompt with **Sign in with GitHub**.
+4. Invite only your selected editors under **Repository Settings → Collaborators** and grant write access. The exchange checks that the signed-in user can push to this repository. GitHub also checks write access when saving edits. Removing a collaborator's write access prevents subsequent saves. Visitors still have public read access.

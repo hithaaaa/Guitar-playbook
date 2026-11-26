@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import {chordKey, customShapes, parseChart} from "./chart.js";
 import {orderedSongs, moveSong} from "./library-order.js";
 import {continueBullet, toggleBullets} from "./notes.js";
+import {oauthConfigured, startGitHubLogin, finishGitHubLogin} from "./github-login.js";
 import "./style.css";
 
 const hostedPages = import.meta.env.MODE==="pages";
@@ -179,8 +180,20 @@ function ChartReference({song,onUpdate}) {
 function GitHubConnection({onConnect}) {
   const [open,setOpen]=useState(false);
   const [connected,setConnected]=useState(false);
+  const [login,setLogin]=useState("");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
+  useEffect(()=>{
+    if(!oauthConfigured) return;
+    finishGitHubLogin().then(async result=>{
+      if(!result) return;
+      await (await import("./pages-api.js")).connectGitHub(result.token);
+      setLogin(result.login);
+      setConnected(true);
+      onConnect();
+    }).catch(error=>setError(error.message));
+  }, []);
+
   async function connect(event) {
     event.preventDefault();
     setBusy(true);
@@ -197,7 +210,13 @@ function GitHubConnection({onConnect}) {
   async function disconnect() {
     (await import("./pages-api.js")).disconnectGitHub();
     setConnected(false);
+    setLogin("");
   }
+  if (oauthConfigured) return <div className="github-connection">
+    {connected ? <button onClick={disconnect} title={"Signed in as "+login}>Sign out</button> :
+      <button onClick={()=>startGitHubLogin().catch(error=>setError(error.message))}>Sign in with GitHub</button>}
+    {error && <div className="github-error" role="alert">{error}</div>}
+  </div>;
   return <div className="github-connection">
     {connected ? <button onClick={disconnect}>Disconnect GitHub</button> :
       <button aria-expanded={open} onClick={()=>setOpen(!open)}>Connect GitHub</button>}
@@ -659,12 +678,3 @@ function App() {
 }
 
 createRoot(document.getElementById("root")).render(<App/>);
-
-
-
-
-
-
-
-
-

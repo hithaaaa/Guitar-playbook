@@ -22,6 +22,8 @@ jobs:
         env:
           VITE_GITHUB_REPOSITORY: ${{ github.repository }}
           VITE_GITHUB_BRANCH: main
+          VITE_GITHUB_APP_CLIENT_ID: ${{ vars.GITHUB_APP_CLIENT_ID }}
+          VITE_GITHUB_AUTH_URL: ${{ vars.GITHUB_AUTH_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist-pages
@@ -38,4 +40,3 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
-

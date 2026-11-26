@@ -1,0 +1,7 @@
+name = "fretbook-github-auth"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+
+[vars]
+PAGES_URL = "https://hithaaaa.github.io/Guitar-playbook/"
+GITHUB_REPOSITORY = "hithaaaa/Guitar-playbook"

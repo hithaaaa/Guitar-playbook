@@ -60,7 +60,7 @@ async function read(name,token=credential) {
 
 function write(name,message,change) {
   const token=credential;
-  if (!token) throw error("Connect GitHub in the navigation bar to save changes to the repository.",401);
+  if (!token) throw error("Sign in or connect GitHub in the navigation bar to save changes.",401);
   const task=pending.then(async ()=>{
     const {rows,sha}=await read(name,token);
     const result=change(rows);

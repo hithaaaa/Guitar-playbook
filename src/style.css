@@ -205,3 +205,5 @@ h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.04;letter-spacing:-.065em;over
 .github-connection form p{font-size:.85rem}
 .github-connection input{width:100%;padding:6px;min-width:0}
 @media(max-width:450px){.top-inner{flex-wrap:wrap}.top-nav{margin-left:0}}
+
+.github-error{position:absolute;z-index:10;right:0;top:calc(100% + 7px);width:min(270px,90vw);padding:10px;background:white;color:#8b2424;border:1px solid var(--border);border-radius:8px;font-size:.875rem}
