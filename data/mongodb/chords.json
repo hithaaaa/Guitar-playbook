@@ -1,0 +1,304 @@
+[
+  {
+    "_id": "A",
+    "barre": null,
+    "frets": [
+      -1,
+      0,
+      2,
+      2,
+      2,
+      0
+    ],
+    "name": "A",
+    "startFret": 1
+  },
+  {
+    "_id": "A7sus4",
+    "barre": null,
+    "frets": [
+      -1,
+      0,
+      2,
+      0,
+      3,
+      3
+    ],
+    "name": "A7sus4",
+    "startFret": 1
+  },
+  {
+    "_id": "Am",
+    "barre": null,
+    "frets": [
+      -1,
+      0,
+      2,
+      2,
+      1,
+      0
+    ],
+    "name": "Am",
+    "startFret": 1
+  },
+  {
+    "_id": "Asus4",
+    "barre": null,
+    "frets": [
+      -1,
+      0,
+      2,
+      2,
+      3,
+      0
+    ],
+    "name": "Asus4",
+    "startFret": 1
+  },
+  {
+    "_id": "B",
+    "barre": null,
+    "frets": [
+      -1,
+      2,
+      4,
+      4,
+      4,
+      2
+    ],
+    "name": "B",
+    "startFret": 1
+  },
+  {
+    "_id": "Bm",
+    "barre": null,
+    "frets": [
+      -1,
+      2,
+      4,
+      4,
+      3,
+      2
+    ],
+    "name": "Bm",
+    "startFret": 1
+  },
+  {
+    "_id": "Bm7",
+    "barre": {
+      "fret": 2,
+      "from": 1,
+      "to": 5
+    },
+    "frets": [
+      -1,
+      2,
+      4,
+      2,
+      3,
+      2
+    ],
+    "name": "Bm7",
+    "startFret": 1
+  },
+  {
+    "_id": "C",
+    "barre": null,
+    "frets": [
+      -1,
+      3,
+      2,
+      0,
+      1,
+      0
+    ],
+    "name": "C",
+    "startFret": 1
+  },
+  {
+    "_id": "Cadd9",
+    "barre": null,
+    "frets": [
+      -1,
+      3,
+      2,
+      0,
+      3,
+      3
+    ],
+    "name": "Cadd9",
+    "startFret": 1
+  },
+  {
+    "_id": "D",
+    "barre": null,
+    "frets": [
+      -1,
+      -1,
+      0,
+      2,
+      3,
+      2
+    ],
+    "name": "D",
+    "startFret": 1
+  },
+  {
+    "_id": "Dsus4",
+    "barre": null,
+    "frets": [
+      -1,
+      -1,
+      0,
+      2,
+      3,
+      3
+    ],
+    "name": "Dsus4",
+    "startFret": 1
+  },
+  {
+    "_id": "E",
+    "barre": null,
+    "frets": [
+      0,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "name": "E",
+    "startFret": 1
+  },
+  {
+    "_id": "E5",
+    "barre": null,
+    "frets": [
+      0,
+      2,
+      2,
+      -1,
+      -1,
+      -1
+    ],
+    "name": "E5",
+    "startFret": 1
+  },
+  {
+    "_id": "Em",
+    "barre": null,
+    "frets": [
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "name": "Em",
+    "startFret": 1
+  },
+  {
+    "_id": "Em7",
+    "barre": null,
+    "frets": [
+      0,
+      2,
+      2,
+      0,
+      3,
+      3
+    ],
+    "name": "Em7",
+    "startFret": 1
+  },
+  {
+    "_id": "F",
+    "barre": {
+      "fret": 1,
+      "from": 0,
+      "to": 5
+    },
+    "frets": [
+      1,
+      3,
+      3,
+      2,
+      1,
+      1
+    ],
+    "name": "F",
+    "startFret": 1
+  },
+  {
+    "_id": "F#",
+    "barre": null,
+    "frets": [
+      2,
+      4,
+      4,
+      3,
+      2,
+      2
+    ],
+    "name": "F#",
+    "startFret": 1
+  },
+  {
+    "_id": "F#m",
+    "barre": null,
+    "frets": [
+      2,
+      4,
+      4,
+      2,
+      2,
+      2
+    ],
+    "name": "F#m",
+    "startFret": 1
+  },
+  {
+    "_id": "Fmaj7",
+    "barre": null,
+    "frets": [
+      -1,
+      -1,
+      3,
+      2,
+      1,
+      0
+    ],
+    "name": "Fmaj7",
+    "startFret": 1
+  },
+  {
+    "_id": "G",
+    "barre": null,
+    "frets": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      3
+    ],
+    "name": "G",
+    "startFret": 1
+  },
+  {
+    "_id": "G#m",
+    "barre": null,
+    "frets": [
+      4,
+      6,
+      6,
+      4,
+      4,
+      4
+    ],
+    "name": "G#m",
+    "startFret": 4
+  }
+]
