@@ -1,6 +1,7 @@
 # Fretbook
 
 A local guitar songbook built with React, Vite, Express, and MongoDB.
+https://hithaaaa.github.io/Guitar-playbook/
 
 ## Run on Windows
 
